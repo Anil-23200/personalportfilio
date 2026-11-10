@@ -49,8 +49,10 @@
 
   // EmailJS configuration
   var EMAILJS_PUBLIC_KEY = 'T3a3O25CZ0mxgkt18';
-  var EMAILJS_SERVICE_ID = 'service_31vvnof';
-  var EMAILJS_TEMPLATE_ID = 'template_fcys2lb';
+  var EMAILJS_SERVICE_ID = 'service_hft9bd1';
+  var EMAILJS_TEMPLATE_ID = 'template_sdeqo1b';
+
+  var isSubmitting = false;
 
   function initEmailJS() {
     if (window.emailjs) {
@@ -71,6 +73,10 @@
   function contactMe(event) {
     if (event) {
       event.preventDefault();
+    }
+
+    if (isSubmitting) {
+      return false;
     }
 
     var nameEl = document.getElementById('name');
@@ -129,6 +135,7 @@
       return false;
     }
 
+    isSubmitting = true;
     var originalBtnText = btnEl ? btnEl.innerHTML : 'Send message';
     if (btnEl) {
       btnEl.disabled = true;
@@ -143,14 +150,17 @@
       initEmailJS();
 
       var templateParams = {
-        form_name: name,
         name: name,
         from_name: name,
-        form_email: email,
+        user_name: name,
+        form_name: name,
         email: email,
         from_email: email,
-        text: message,
-        message: message
+        user_email: email,
+        form_email: email,
+        reply_to: email,
+        message: message,
+        text: message
       };
 
       emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY)
@@ -175,6 +185,7 @@
           alert('❌ Email Not Sent! Please contact directly at anilyarlagadda6@gmail.com');
         })
         .finally(function () {
+          isSubmitting = false;
           if (btnEl) {
             btnEl.disabled = false;
             btnEl.innerHTML = originalBtnText;
@@ -189,6 +200,7 @@
       script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
       script.onload = executeSend;
       script.onerror = function () {
+        isSubmitting = false;
         if (btnEl) {
           btnEl.disabled = false;
           btnEl.innerHTML = originalBtnText;

@@ -7,7 +7,7 @@ Static site: `index.html`, `style.css`, `script.js`, `robots.txt`, `sitemap.xml`
 ## 1. Status & Configuration
 1. Real URL configured: `https://personalportfilio-anilyarlagadda.vercel.app/` in `index.html`, `robots.txt`, `sitemap.xml`.
 2. LinkedIn configured: `https://www.linkedin.com/in/anil-yarlagadda/`.
-3. Contact form: integrated with EmailJS (Service ID: `service_31vvnof`, Template ID: `template_v1jfss2`).
+3. Contact form: integrated with EmailJS (Service ID: `service_hft9bd1`, Template ID: `template_sdeqo1b`, Public Key: `T3a3O25CZ0mxgkt18`).
 4. Replace `assets/anil-yarlagadda-profile.webp` with your preferred photo if needed.
 5. Fill remaining project demo/GitHub links (`#`) and certificate links as needed.
 
